@@ -80,6 +80,7 @@ hash -d l=~/Downloads
 hash -d d=~/Documents
 hash -d s=~/Pictures/Screenshots
 hash -d g=~/git
+hash -d k=~/Desktop
 hash -d c=~/git/dotfiles
 
 bindkey -N simple .safe
