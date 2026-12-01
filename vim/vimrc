@@ -6,7 +6,7 @@ set relativenumber
 
 set autoindent
 set smartindent
-set noexpandtab
+set expandtab
 set incsearch
 set hlsearch
 set hidden
