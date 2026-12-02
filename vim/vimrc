@@ -22,3 +22,4 @@ set cursorcolumn
 set backupdir=~/.cache/vim/backup//
 set directory=~/.cache/vim/swap//
 set undodir=~/.local/share/vim/undo
+set viminfo=
