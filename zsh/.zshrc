@@ -4,8 +4,7 @@ zmodload zsh/zpty
 [[ -d "$XDG_STATE_HOME/zsh" ]] || mkdir -p "$XDG_CONFIG_HOME" "$ZDOTDIR" "$XDG_STATE_HOME/zsh" "$XDG_CACHE_HOME/zsh" "$XDG_DATA_HOME"
 
 export HISTFILE="$XDG_STATE_HOME/zsh/history"
-#export CLICOLOR=1
-unset CLICOLOR
+export CLICOLOR=1
 export HISTSIZE=10000
 export SAVEHIST=10000
 
