@@ -1,8 +1,9 @@
-font-size = 16
+font-size = 12
 background-blur = macos-glass-clear
 # background-opacity = 0.7
 # background-opacity-cells = true
 theme = Builtin Dark
+font-family = SF Mono
 
 auto-update-channel = tip
 link-previews = false
