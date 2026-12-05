@@ -9,6 +9,7 @@ alias -s {py,md,txt}=nvim
 alias -s {swift}="open -a Xcode-beta"
 alias -s json='jq .'
 alias pyv='python3 -m venv .venv && source .venv/bin/activate'
+alias hfm='hf cache ls --no-truncate --show-warnings --sort size:desc'
 
 mkcd() {
 	mkdir -p "$1" && cd "$1"
