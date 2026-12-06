@@ -63,6 +63,7 @@ zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/zcompcache"
 zstyle ':completion:*' group-name ''
 zstyle ':completion:*:descriptions' format '%S%d (%n)%s'
 zstyle ':completion:*' file-sort access
+zstyle ':completion:*:*:vim:*' file-patterns '*(-.):regular-files'
 
 for i in $ZDOTDIR/functions/*(.N:t); do autoload -Uz $i; done
 for i in $ZDOTDIR/conf.d/*(.N); do source $i; done

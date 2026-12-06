@@ -1,5 +1,8 @@
+set nocompatible
+
 filetype indent on
 syntax on
+colorscheme zaibatsu
 
 set number
 set relativenumber
@@ -11,10 +14,20 @@ set incsearch
 set hlsearch
 set hidden
 set mouse=
-set scrolloff=8
+set scrolloff=15
+set sidescrolloff=15
+set wrap
+set linebreak
 set undofile
 set tabstop=4
 set shiftwidth=4
+set ignorecase
+set smartcase
+set wildmenu
+set clipboard=unnamedplus
+set laststatus=2
+"nnoremap ; :
+"nnoremap : ;
 
 set cursorline
 set cursorcolumn
