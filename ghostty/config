@@ -5,7 +5,7 @@ background-blur = macos-glass-clear
 theme = Builtin Dark
 font-family = SF Mono
 
-auto-update-channel = tip
+#auto-update-channel = tip
 link-previews = false
 macos-shortcuts = ask
 
