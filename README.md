@@ -13,3 +13,15 @@ find "$PWD" -type d -mindepth 1 -maxdepth 1 ! -name ".git" -exec ln -snf {} "${X
 
 source "$XDG_CONFIG_HOME/zsh/.zshrc"
 ```
+
+`zsh` startup is pretty speedy:
+
+```zsh
+num  calls                time                       self            name
+-----------------------------------------------------------------------------------
+ 1)    1           7.83     7.83  100.00%      7.83     7.83  100.00%  compinit
+
+-----------------------------------------------------------------------------------
+
+ 1)    1           7.83     7.83  100.00%      7.83     7.83  100.00%  compinit
+ ```

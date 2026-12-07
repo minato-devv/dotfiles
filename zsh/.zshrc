@@ -45,4 +45,4 @@ hash -d c=$HOME/git/dotfiles
 
 bindkey -v
 
-# zprof
+zprof
