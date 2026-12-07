@@ -1,7 +1,4 @@
 zmodload zsh/zprof
-zmodload zsh/zpty
-
-[[ -d "$XDG_STATE_HOME/zsh" ]] || mkdir -p "$XDG_CONFIG_HOME" "$ZDOTDIR" "$XDG_STATE_HOME/zsh" "$XDG_CACHE_HOME/zsh" "$XDG_DATA_HOME"
 
 export HISTFILE="$XDG_STATE_HOME/zsh/history"
 export CLICOLOR=1
@@ -22,6 +19,7 @@ setopt interactive_comments
 setopt prompt_subst
 
 autoload -Uz add-zsh-hook
+
 #autoload -Uz vcs_info
 #add-zsh-hook precmd vcs_info
 
@@ -31,22 +29,35 @@ autoload -Uz add-zsh-hook
 #zstyle ':vcs_info:*' stagedstr '+'
 #zstyle ':vcs_info:git:*' formats ' [%b%u%c]'
 #export PROMPT='%~${vcs_info_msg_0_} %# '
-git_branch() {
-	GIT_BRANCH=""
-	local d="$PWD"
 
-	while [[ -n "$d" ]]; do
-		if [[ -f "$d/.git/HEAD" ]]; then
-			local head=$(<"$d/.git/HEAD")
-			if [[ $head == ref:\ refs/heads/* ]]; then
-				GIT_BRANCH=" (${head#ref: refs/heads/})"
-			else
-				GIT_BRANCH=" (${head:0:7})"
-			fi
-			return
-		fi
-		d=${d%/*}
-	done
+git_branch() {
+    GIT_BRANCH=""
+    local d="$PWD"
+
+    while [[ -n "$d" ]]; do
+        if [[ -f "$d/.git/HEAD" ]]; then
+            local head=$(<"$d/.git/HEAD")
+            if [[ $head == ref:\ refs/heads/* ]]; then
+                GIT_BRANCH=" (${head#ref: refs/heads/})"
+            else
+                GIT_BRANCH=" (${head:0:7})"
+            fi
+
+            local GIT_CHANGES=""
+
+            if ! command git diff-index --no-ext-diff --quiet --cached HEAD 2>/dev/null; then
+                GIT_CHANGES="${GIT_CHANGES}+"
+            fi
+
+            if ! command git diff-files --no-ext-diff --quiet 2>/dev/null; then
+                GIT_CHANGES="${GIT_CHANGES}*"
+            fi
+
+            GIT_BRANCH="${GIT_BRANCH}${GIT_CHANGES}"
+            return
+        fi
+        d=${d%/*}
+    done
 }
 add-zsh-hook precmd git_branch
 export PROMPT='%S%D %T%s %n@%M %B%d%b${GIT_BRANCH} %# '
@@ -65,62 +76,17 @@ zstyle ':completion:*:descriptions' format '%S%d (%n)%s'
 zstyle ':completion:*' file-sort access
 #zstyle ':completion:*:*:vim:*' file-patterns '*(-.):regular-files'
 
-for i in $ZDOTDIR/functions/*(.N:t); do autoload -Uz $i; done
+#for i in $ZDOTDIR/functions/*(.N:t); do autoload -Uz $i; done
 for i in $ZDOTDIR/conf.d/*(.N); do source $i; done
-
-autoload -Uz zmv
-autoload -Uz zed
-autoload -Uz zargs
-zmodload zsh/mathfunc
-zmodload zsh/datetime
 
 hash -d v=/Volumes
 hash -d z=$ZDOTDIR
-hash -d l=~/Downloads
-hash -d d=~/Documents
-hash -d s=~/Pictures/Screenshots
-hash -d g=~/git
-hash -d k=~/Desktop
-hash -d c=~/git/dotfiles
+hash -d l=$HOME/Downloads
+hash -d d=$HOME/Documents
+hash -d g=$HOME/git
+hash -d k=$HOME/Desktop
+hash -d c=$HOME/git/dotfiles
 
-bindkey -N simple .safe
-
-for char in {A..Z}; do
-    bindkey -M simple "^$char" undefined-key
-done
-
-bindkey -M simple "^@" undefined-key
-bindkey -M simple "^[" undefined-key
-bindkey -M simple "^\\" undefined-key
-
-stty -ixon
-bindkey -M simple "^Q" push-line
-
-bindkey -M simple "^[[A" up-line-or-history
-bindkey -M simple "^[[B" down-line-or-history
-
-autoload -Uz edit-command-line
-zle -N edit-command-line
-bindkey -M simple '^X^E' edit-command-line
-
-bindkey -M simple "^M" accept-line
-bindkey -M simple "^J" accept-line
-bindkey -M simple "^A" beginning-of-line
-bindkey -M simple "^E" end-of-line
-bindkey -M simple "^I" expand-or-complete
-bindkey -M simple "^K" kill-line
-bindkey -M simple "^L" clear-screen
-bindkey -M simple "^N" down-line-or-history
-bindkey -M simple "^P" up-line-or-history
-bindkey -M simple "^R" history-incremental-search-backward
-bindkey -M simple "^U" kill-whole-line
-bindkey -M simple "^V" quoted-insert
-bindkey -M simple "^X*" expand-word
-bindkey -M simple "^[[200~" bracketed-paste
-bindkey -M simple "^?" backward-delete-char
-bindkey -M simple "^[[C" forward-char
-bindkey -M simple "^[[D" backward-char
-
-bindkey -A simple main
+bindkey -v
 
 # zprof
