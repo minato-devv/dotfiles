@@ -9,6 +9,5 @@ export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 
 export ZDOTDIR="${ZDOTDIR:-$XDG_CONFIG_HOME/zsh}"
-export SHELL_SESSIONS_DISABLE=1
 
 export PYTHON_HISTORY=/dev/null

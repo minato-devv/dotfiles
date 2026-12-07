@@ -1,3 +1,5 @@
+export SHELL_SESSIONS_DISABLE=1
+
 typeset -gUxT PATH path
 path=(
 	"/Applications/SF Symbols.app/Contents/Executables/"
