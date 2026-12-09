@@ -22,14 +22,17 @@ zmodload zsh/complist
 autoload -Uz compinit && compinit -C -d "$XDG_CACHE_HOME/zsh/.zcompdump"
 
 zstyle ':completion:*' menu select
+zstyle ':completion:*' file-list all
 zstyle ':completion:*' list-colors ''
-zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
+zstyle ':completion:*' verbose true
 zstyle ':completion:*' rehash true
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/zcompcache"
 zstyle ':completion:*' group-name ''
 zstyle ':completion:*:descriptions' format '%S%d (%n)%s'
 zstyle ':completion:*' file-sort access
+zstyle ':completion:*' completer _expand_alias _complete _approximate
 #zstyle ':completion:*:*:vim:*' file-patterns '*(-.):regular-files'
 
 #for i in $ZDOTDIR/functions/*(.N:t); do autoload -Uz $i; done
@@ -43,6 +46,6 @@ hash -d g=$HOME/git
 hash -d k=$HOME/Desktop
 hash -d c=$HOME/git/dotfiles
 
-bindkey -v
+bindkey -e
 
-zprof
+#zprof
