@@ -1,67 +1,67 @@
 [user]
-	name = minato-devv
-	email = undone.leer_4c@icloud.com
+    name = minato-devv
+    email = 243439570+minato-devv@users.noreply.github.com
 [core]
-	pager = less
+    pager = less
 [init]
-	defaultBranch = main
-; [color]
-; 	ui = false
+    defaultBranch = main
+[color]
+  ui = true
 
 [color "diff"]
-	new = green
-	old = red
+    new = green
+    old = red
 [push]
-	autoSetupRemote = true
+    autoSetupRemote = true
 
 ;git help --config | grep -E "^advice\." | xargs -I {} git config --global {} false
 [advice]
-	addEmbeddedRepo = false
-	addEmptyPathspec = false
-	addIgnoredFile = false
-	amWorkDir = false
-	ambiguousFetchRefspec = false
-	checkoutAmbiguousRemoteBranchName = false
-	commitBeforeMerge = false
-	defaultBranchName = false
-	detachedHead = false
-	diverging = false
-	fetchRemoteHEADWarn = false
-	fetchShowForcedUpdates = false
-	forceDeleteBranch = false
-	graftFileDeprecated = false
-	ignoredHook = false
-	implicitIdentity = false
-	mergeConflict = false
-	nestedTag = false
-	objectNameWarning = false
-	pushAlreadyExists = false
-	pushFetchFirst = false
-	pushNeedsForce = false
-	pushNonFFCurrent = false
-	pushNonFFMatching = false
-	pushNonFastForward = false
-	pushRefNeedsUpdate = false
-	pushUnqualifiedRefName = false
-	pushUpdateRejected = false
-	rebaseTodoError = false
-	refSyntax = false
-	resetNoRefresh = false
-	resolveConflict = false
-	rmHints = false
-	sequencerInUse = false
-	setUpstreamFailure = false
-	skippedCherryPicks = false
-	sparseIndexExpanded = false
-	statusAheadBehindWarning = false
-	statusHints = false
-	statusUoption = false
-	submoduleAlternateErrorStrategyDie = false
-	submoduleMergeConflict = false
-	submodulesNotUpdated = false
-	suggestDetachingHead = false
-	updateSparsePath = false
-	waitingForEditor = false
-	worktreeAddOrphan = false
+    addEmbeddedRepo = false
+    addEmptyPathspec = false
+    addIgnoredFile = false
+    amWorkDir = false
+    ambiguousFetchRefspec = false
+    checkoutAmbiguousRemoteBranchName = false
+    commitBeforeMerge = false
+    defaultBranchName = false
+    detachedHead = false
+    diverging = false
+    fetchRemoteHEADWarn = false
+    fetchShowForcedUpdates = false
+    forceDeleteBranch = false
+    graftFileDeprecated = false
+    ignoredHook = false
+    implicitIdentity = false
+    mergeConflict = false
+    nestedTag = false
+    objectNameWarning = false
+    pushAlreadyExists = false
+    pushFetchFirst = false
+    pushNeedsForce = false
+    pushNonFFCurrent = false
+    pushNonFFMatching = false
+    pushNonFastForward = false
+    pushRefNeedsUpdate = false
+    pushUnqualifiedRefName = false
+    pushUpdateRejected = false
+    rebaseTodoError = false
+    refSyntax = false
+    resetNoRefresh = false
+    resolveConflict = false
+    rmHints = false
+    sequencerInUse = false
+    setUpstreamFailure = false
+    skippedCherryPicks = false
+    sparseIndexExpanded = false
+    statusAheadBehindWarning = false
+    statusHints = false
+    statusUoption = false
+    submoduleAlternateErrorStrategyDie = false
+    submoduleMergeConflict = false
+    submodulesNotUpdated = false
+    suggestDetachingHead = false
+    updateSparsePath = false
+    waitingForEditor = false
+    worktreeAddOrphan = false
 
 ;gh repo list --visibility private --json nameWithOwner -q '.[].nameWithOwner' | xargs -I {} gh repo edit {} --visibility public --accept-visibility-change-consequences

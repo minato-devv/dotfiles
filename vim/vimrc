@@ -1,14 +1,12 @@
 set nocompatible
 
 filetype indent on
-syntax on
-colorscheme zaibatsu
+syntax off
 
 set number
 set relativenumber
 
 set autoindent
-set smartindent
 set expandtab
 set incsearch
 set hlsearch
@@ -19,20 +17,34 @@ set sidescrolloff=15
 set wrap
 set linebreak
 set undofile
+
+set virtualedit=block
+
 set tabstop=4
 set shiftwidth=4
+set softtabstop=4
 set ignorecase
 set smartcase
 set wildmenu
 set clipboard=unnamedplus
 set laststatus=2
-"nnoremap ; :
-"nnoremap : ;
+set splitbelow splitright
+
+set confirm
+set showmatch
+set matchtime=2
+
+set wildmode=longest:full,full
+set completeopt=menuone,noinsert,noselect
 
 set cursorline
 set cursorcolumn
 
-set backupdir=~/.cache/vim/backup//
+set backupdir=~/.local/state/vim/backup//
 set directory=~/.cache/vim/swap//
-set undodir=~/.local/share/vim/undo
-set viminfo=
+set undodir=~/.local/state/vim/undo//
+set viminfo+=n~/.local/state/vim/viminfo
+
+let mapleader = " "
+nnoremap <silent> <leader>/ :nohlsearch<CR>
+nnoremap <silent> <leader>e :Explore<CR>

@@ -3,7 +3,8 @@ background-blur = macos-glass-clear
 # background-opacity = 0.7
 # background-opacity-cells = true
 theme = Builtin Dark
-font-family = SF Mono
+#font-family = SF Mono
+font-family = '0xProto NL Regular'
 
 #auto-update-channel = tip
 link-previews = false

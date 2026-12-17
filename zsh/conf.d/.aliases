@@ -33,4 +33,5 @@ if [[ "$OSTYPE" == darwin* ]]; then
 	alias bbd="brew bundle dump --force --file $XDG_CONFIG_HOME/homebrew/Brewfile"
 	alias fj-new='fj repo create -P -S true -r origin -H codeberg.org $(basename $PWD)'
 	alias bu='brew update && brew upgrade --greedy && brew cleanup && brew autoremove && brew doctor'
+    alias terraria='~/Library/Application\ Support/Steam/steamapps/common/Terraria/Terraria.app/Contents/MacOS/Terraria'
 fi
