@@ -1,5 +1,4 @@
 .DS_Store
 .zcompdump
-zsh/.zsh_sessions/
-vim/.netrwhist
+.netrwhist
 *.un~
