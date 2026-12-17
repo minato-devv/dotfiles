@@ -1,26 +1,39 @@
+#Profiling module for performance optimization
 zmodload zsh/zprof
 
+#Location of history file
 export HISTFILE="$XDG_STATE_HOME/zsh/history"
-export CLICOLOR=1
 export HISTSIZE=10000
 export SAVEHIST=10000
 
-setopt auto_cd
-setopt auto_pushd
-setopt glob_dots
-setopt glob_subst
-setopt extended_glob
 setopt share_history
 setopt hist_ignore_dups
 setopt hist_ignore_space
 setopt hist_no_store
 setopt hist_find_no_dups
+
+#Enable color, set it to anything
+export CLICOLOR=1
+
+#Quicker directory changes
+setopt auto_cd
+#Enable matching dotfiles and directories with * wildcards
+setopt glob_dots
+
+#Advanced globbing syntax
+setopt extended_glob
+
+#Enable # comments in interactive shell
 setopt interactive_comments
+#Prompt string undergoes all expansion
 setopt prompt_subst
 
+#Module that provides extensions for completion listings customized through menu-select
 zmodload zsh/complist
+#Loads completion system with dumpfile location and skip completion files change check
 autoload -Uz compinit && compinit -C -d "$XDG_CACHE_HOME/zsh/.zcompdump"
 
+#Completion customization
 zstyle ':completion:*' menu select
 zstyle ':completion:*' file-list all
 zstyle ':completion:*' list-colors ''
@@ -33,12 +46,11 @@ zstyle ':completion:*' group-name ''
 zstyle ':completion:*:descriptions' format '%S%d (%n)%s'
 zstyle ':completion:*' file-sort access
 zstyle ':completion:*' completer _expand_alias _complete _approximate
-#zstyle ':completion:*:*:vim:*' file-patterns '*(-.):regular-files'
 
-#for i in $ZDOTDIR/functions/*(.N:t); do autoload -Uz $i; done
+#Source files in conf.d
 for i in $ZDOTDIR/conf.d/*(.N); do source $i; done
 
-hash -d v=/Volumes
+#Declare hashes for directory naming shortcuts
 hash -d z=$ZDOTDIR
 hash -d l=$HOME/Downloads
 hash -d d=$HOME/Documents
@@ -46,6 +58,5 @@ hash -d g=$HOME/git
 hash -d k=$HOME/Desktop
 hash -d c=$HOME/git/dotfiles
 
+#Use emacs keymap
 bindkey -e
-
-#zprof
