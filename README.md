@@ -9,13 +9,15 @@ zsh
 
 git clone --depth 1 https://codeberg.org/minato-devv/dotfiles.git && cd dotfiles && git switch bare
 
-ln -s "$PWD/.zshenv" "$HOME/" && source "$HOME/.zshenv"
+#Grab required environment variables
+source .zshenv
 
 #Properly creates needed directories
-install -d -m 755 "$XDG_CONFIG_HOME/zsh" "$ZDOTDIR" "$XDG_STATE_HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME"
+install -d -m 700 "$XDG_CONFIG_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME"
 
 #Create symlinks of all non-dot directories into config home
+ln -sfn .zshenv(.D:a) "${HOME}/"
 print -l *(/:a) | xargs -J % ln -sfn % "${XDG_CONFIG_HOME}/"
 
-#Close the session and start another to ensure all startup files are sourced
+#Close the session to ensure a clean slate
 ```
