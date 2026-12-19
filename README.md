@@ -13,7 +13,7 @@ git clone --depth 1 https://codeberg.org/minato-devv/dotfiles.git && cd dotfiles
 source .zshenv
 
 #Properly creates needed directories
-install -d -m 700 "$XDG_CONFIG_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME"
+install -d -m 700 "$XDG_CONFIG_HOME" "$XDG_STATE_HOME/vim" "$XDG_CACHE_HOME" "$XDG_DATA_HOME"
 
 #Create symlinks of all non-dot directories into config home
 ln -sfn .zshenv(.D:a) "${HOME}/"

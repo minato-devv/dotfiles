@@ -3,6 +3,9 @@ set nocompatible
 filetype indent on
 syntax off
 
+set noswapfile
+set viminfo+=n$XDG_STATE_HOME/vim/viminfo
+
 set number
 set relativenumber
 
