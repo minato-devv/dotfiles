@@ -1,6 +1,9 @@
 #Disable history
 unset HISTFILE
 
+#Set keymap to emacs
+bindkey -e
+
 #Some sensible aliases
 alias ls='ls -lFA'
 alias -s git='git clone'
