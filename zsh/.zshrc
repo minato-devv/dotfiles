@@ -68,3 +68,6 @@ function mkcd {
 }
 alias gcm='git commit -m'
 alias gs='git status'
+
+#More aliases
+for i in zsh/*(.DN); do source "$i"; done
