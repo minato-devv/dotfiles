@@ -1,7 +1,4 @@
-umask 077
-export VISUAL='vim'
-export EDITOR='vim'
-export PAGER='less'
+export SHELL_SESSIONS_DISABLE=1
 
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"

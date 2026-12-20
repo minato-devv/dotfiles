@@ -1,29 +1,7 @@
-export SHELL_SESSIONS_DISABLE=1
+umask 077
 
-typeset -gUxT PATH path
-path=(
-	"/Applications/SF Symbols.app/Contents/Executables/"
-	"/opt/homebrew/bin"
-	$path
-)
+export VISUAL='vim'
+export EDITOR='vim'
+export PAGER='less'
 
-typeset -gUxT FPATH fpath
-fpath=(
-	"$ZDOTDIR/functions"
-	"$ZDOTDIR/completion" 
-	/opt/homebrew/share/zsh/site-functions
-	$fpath
-)
-
-typeset -gUxT CDPATH cdpath
-cdpath=(
-	"$XDG_CONFIG_HOME"
-	"$HOME"
-	"$HOME/git"
-	"$HOME/College"
-	"$HOME/Documents"
-	"$HOME/Downloads"
-	"$HOME/Desktop"
-	"$ICLOUD"
-	$cdpath
-)
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"

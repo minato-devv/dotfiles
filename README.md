@@ -3,25 +3,19 @@
 Use symlinks to setup:
 
 ```sh
-git clone --depth 1 https://codeberg.org/minato-devv/dotfiles.git && cd dotfiles
+zsh
 
-ln -s "$PWD/.zshenv" "$HOME/" && source "$HOME/.zshenv"
+git clone --depth 1 https://codeberg.org/minato-devv/dotfiles.git && cd dotfiles && git switch main
 
-install -d -m 755 "$XDG_CONFIG_HOME" "$ZDOTDIR" "$XDG_STATE_HOME/zsh" "$XDG_CACHE_HOME/zsh" "$XDG_DATA_HOME"
+#Grab required environment variables
+source .zshenv
 
-find "$PWD" -type d -mindepth 1 -maxdepth 1 ! -name ".git" -exec ln -snf {} "${XDG_CONFIG_HOME}/" \;
+#Properly creates needed directories
+install -d -m 700 "$XDG_CONFIG_HOME" "${XDG_STATE_HOME}/{vim,zsh}" "${XDG_CACHE_HOME}/zsh" "$XDG_DATA_HOME"
 
-source "$XDG_CONFIG_HOME/zsh/.zshrc"
+#Create symlinks of all non-dot directories into config home
+ln -sfn .zshenv(.D:a) "${HOME}/"
+print -l *(/:a) | xargs -J % ln -sfn % "${XDG_CONFIG_HOME}/"
+
+#Close the session to ensure a clean slate
 ```
-
-`zsh` startup is pretty speedy:
-
-```zsh
-num  calls                time                       self            name
------------------------------------------------------------------------------------
- 1)    1           7.83     7.83  100.00%      7.83     7.83  100.00%  compinit
-
------------------------------------------------------------------------------------
-
- 1)    1           7.83     7.83  100.00%      7.83     7.83  100.00%  compinit
- ```
