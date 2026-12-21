@@ -1,0 +1,7 @@
+autoload -Uz add-zsh-hook
+function pyv {
+    if [[ -d .venv ]]; then
+        source .venv/bin/activate
+    fi
+}
+add-zsh-hook chpwd pyv
